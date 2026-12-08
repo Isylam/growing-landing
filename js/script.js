@@ -1067,6 +1067,27 @@ phoneInput.addEventListener("input", () => {
     phoneInput.value = formatPhone(phoneInput.value);
 });
 
+// Задание 12
+function validateService() {
+    return showResult(serviceSelect, serviceSelect.value ? "" : "Выберите услугу");
+}
+
+function validateMessage() {
+    const length = messageInput.value.trim().length;
+    const valid = length >= 10 && length <= 500;
+    return showResult(messageInput, valid ? "" : "Сообщение: от 10 до 500 символов");
+}
+
+function validateAgreement() {
+    return showResult(agreementInput, agreementInput.checked ? "" : "Нужно ваше согласие");
+}
+
+function updateMessageCount() {
+    messageCount.textContent = messageInput.value.length;
+}
+
+messageInput.addEventListener("input", updateMessageCount);
+
 // Задание 7: получение данных формы
 contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
