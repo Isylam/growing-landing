@@ -998,6 +998,25 @@ const agreementInput = document.querySelector("#agreement");
 const messageCount = document.querySelector("#message-count");
 const formSuccess = document.querySelector("#form-success");
 
+const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
+
+// Показывает или убирает ошибку под полем. true — ошибки нет.
+function showResult(input, message) {
+    const error = document.querySelector("#" + input.id + "-error");
+    error.textContent = message;
+    input.classList.toggle("invalid", message !== "");
+    input.classList.toggle("valid", message === "");
+    input.setAttribute("aria-invalid", String(message !== ""));
+    return message === "";
+}
+
+// Задание 8
+function validateName() {
+    const value = nameInput.value.trim();
+    const valid = value.length >= 2 && value.length <= 50 && nameRe.test(value);
+    return showResult(nameInput, valid ? "" : "Введите имя: от 2 до 50 букв");
+}
+
 // Задание 7: получение данных формы
 contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
