@@ -110,16 +110,16 @@ for (const skill of developer.skills) {
 
 // 11
 developer.services = [
-    { icon: "◈", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой." },
-    { icon: "▦", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера." },
-    { icon: "⌘", title: "Интерактивность", description: "Кнопки, формы и динамические элементы — скоро на JavaScript." }
+    { icon: "◈", value: "landing", title: "Лендинги", description: "Современные одностраничные сайты с понятной структурой." },
+    { icon: "▦", value: "adaptive", title: "Адаптивная вёрстка", description: "Аккуратные интерфейсы для телефона, планшета и компьютера." },
+    { icon: "⌘", value: "interactive", title: "Интерактивность", description: "Кнопки, формы и динамические элементы — скоро на JavaScript." }
 ];
 console.log(developer.services[0].title);
 console.log(developer.services.length);
 
 // 14
 developer.services.push(
-    { icon: "⚙", title: "Веб-приложения", description: "Разработка интерактивных веб-приложений."}
+    { icon: "⚙", value: "webapp", title: "Веб-приложения", description: "Разработка интерактивных веб-приложений."}
 );
 
 
@@ -248,6 +248,15 @@ function createServiceCard(service, index) {
     card.appendChild(title);
     card.appendChild(desc);
     card.appendChild(arrow);
+
+    // 13 лаба, задание 14: кнопка «Заказать»
+    const orderButton = document.createElement("button");
+    orderButton.type = "button";
+    orderButton.classList.add("order-button");
+    orderButton.textContent = "Заказать";
+    orderButton.dataset.service = service.value;
+    orderButton.addEventListener("click", () => orderService(orderButton.dataset.service));
+    card.appendChild(orderButton);
 
     return card;
 }
@@ -1139,3 +1148,17 @@ contactForm.addEventListener("submit", (event) => {
     contactForm.reset();
     clearFormState();
 });
+
+// Задание 14: связь карточек услуг с формой
+function orderService(serviceValue) {
+    serviceSelect.value = serviceValue;
+    formSuccess.textContent = "";
+    if (serviceSelect.classList.contains("invalid")) {
+        validateService();
+    }
+    document.querySelector("#contact-section").scrollIntoView({ behavior: "smooth" });
+    // preventScroll, чтобы фокус не прерывал плавную прокрутку
+    nameInput.focus({ preventScroll: true });
+}
+
+// Конец 13 лабы
