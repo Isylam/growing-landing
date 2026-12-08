@@ -1034,6 +1034,39 @@ function validatePhone() {
     return showResult(phoneInput, valid ? "" : "Введите номер: +996 и 9 цифр");
 }
 
+// Задание 11: маска телефона
+function formatPhone(value) {
+    const text = value.trim();
+
+    // Пользователь ещё набирает код +996 вручную
+    if (["+", "+9", "+99", "+996"].includes(text)) {
+        return text;
+    }
+
+    // Другой код страны не переделываем: его отклонит валидация
+    if (text.startsWith("+") && !text.startsWith("+996")) {
+        return text;
+    }
+
+    let digits = text.replace(/\D/g, "");
+
+    // Убираем код страны, чтобы он не задвоился
+    if (text.startsWith("+996") || (digits.startsWith("996") && digits.length >= 12)) {
+        digits = digits.slice(3);
+    }
+
+    digits = digits.slice(0, 9);
+
+    let result = digits ? `+996 (${digits.slice(0, 3)}` : "";
+    if (digits.length > 3) result += `) ${digits.slice(3, 6)}`;
+    if (digits.length > 6) result += `-${digits.slice(6, 9)}`;
+    return result;
+}
+
+phoneInput.addEventListener("input", () => {
+    phoneInput.value = formatPhone(phoneInput.value);
+});
+
 // Задание 7: получение данных формы
 contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
