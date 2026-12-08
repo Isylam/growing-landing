@@ -407,3 +407,55 @@ body.dark .empty-state {
 body.dark .search-input-wrapper input { background: #101a2e; color: #e6ecfa; border-color: #2c3f6b; }
 body.dark #clear-search { background: #1c2a4a; color: #e6ecfa; border-color: #2c3f6b; }
 @media (max-width: 560px) { .search-input-wrapper { flex-direction: column; } }
+
+/* Лабораторная №13: форма */
+.contact-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 28px;
+    border-radius: 18px;
+    background: #f0f5fd;
+}
+.form-field input:not([type="checkbox"]),
+.form-field select,
+.form-field textarea { width: 100%; border: 2px solid #cfdcf5; border-radius: 10px; padding: 10px 14px; background: #fff; color: #0f1b3d; font: inherit; }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field label { font-weight: 600; }
+.form-field textarea {
+    width: 100%;
+    border: 2px solid #cfdcf5;
+    border-radius: 10px;
+    padding: 10px 14px;
+    background: #fff;
+    color: #0f1b3d;
+    font: inherit;
+}
+.form-wide { grid-column: 1 / -1; }
+.checkbox-label { display: flex; align-items: center; gap: 10px; }
+.form-field .invalid { border-color: #d92d20 !important; }
+.form-field .valid { border-color: #22a35a !important; }
+.form-field input[type="checkbox"].invalid { outline: 2px solid #d92d20; }
+.form-field input[type="checkbox"].valid { outline: 2px solid #22a35a; }
+.error-text { min-height: 18px; color: #c0271b; }
+.message-counter { align-self: flex-end; font-size: 13px; color: #4a5470; }
+.submit-button {
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 26px;
+    background: #1a5cff;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.form-success { margin: 12px 0 0; color: #137a3f; font-weight: 600; }
+.form-success:empty { display: none; }
+body.dark .form-field input:not([type="checkbox"]),
+body.dark .form-field select,
+body.dark .form-field textarea { background: #101a2e; color: #e6ecfa; border-color: #2c3f6b; }
+body.dark .contact-form { background: #16213a; }
+body.dark .message-counter { color: #a9b6d3; }
+body.dark .error-text { color: #ff8a80; }
+body.dark .form-success { color: #6fdc9b; }
+@media (max-width: 560px) { .contact-form { grid-template-columns: 1fr; padding: 18px; } }
