@@ -680,7 +680,8 @@ function updateEmptyState(filteredProjects) {
 
 // 15. Единое обновление портфолио.
 function updateProjects() {
-    let filteredProjects = filterProjects(projects, category);
+    let filteredProjects = searchProjects(projects, query);
+    filteredProjects = filterProjects(filteredProjects, category);
     filteredProjects = filterByTechnology(filteredProjects, technology);
     filteredProjects = sortProjects(filteredProjects, sortBy);
 
