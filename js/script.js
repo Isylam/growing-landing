@@ -1017,6 +1017,14 @@ function validateName() {
     return showResult(nameInput, valid ? "" : "Введите имя: от 2 до 50 букв");
 }
 
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Задание 9
+function validateEmail() {
+    const valid = emailRe.test(emailInput.value.trim());
+    return showResult(emailInput, valid ? "" : "Введите корректный email");
+}
+
 // Задание 7: получение данных формы
 contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
