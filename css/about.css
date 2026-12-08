@@ -398,3 +398,12 @@ body.dark .empty-state {
         padding: 16px;
     }
 }
+
+/* Лабораторная №13: поиск */
+.project-search label { display: block; margin-bottom: 8px; font-weight: 600; }
+.search-input-wrapper { display: flex; gap: 10px; }
+.search-input-wrapper input { flex: 1; min-width: 0; border: 2px solid #cfdcf5; border-radius: 10px; padding: 10px 14px; font: inherit; }
+#clear-search { border: 1px solid #c6d8fb; border-radius: 10px; padding: 8px 16px; background: #e3edff; color: #0f1b3d; font: inherit; font-weight: 600; cursor: pointer; }
+body.dark .search-input-wrapper input { background: #101a2e; color: #e6ecfa; border-color: #2c3f6b; }
+body.dark #clear-search { background: #1c2a4a; color: #e6ecfa; border-color: #2c3f6b; }
+@media (max-width: 560px) { .search-input-wrapper { flex-direction: column; } }

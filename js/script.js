@@ -536,6 +536,7 @@ let category = "all";
 let technology = "all";
 let sortBy = "default";
 let limit = 4;
+let query = "";
 
 // 7. Создаём одну карточку проекта.
 function createProjectCard(project) {
@@ -711,6 +712,24 @@ function showMore() {
 }
 
 showMoreButton.addEventListener("click", showMore);
+
+// 13 лаба, задания 2 и 5: поле поиска и кнопка очистки.
+const searchInput = document.querySelector("#project-search");
+const clearSearchButton = document.querySelector("#clear-search");
+
+function changeQuery() {
+    query = searchInput.value;
+    limit = 4;
+    updateProjects();
+}
+
+searchInput.addEventListener("input", changeQuery);
+
+clearSearchButton.addEventListener("click", function () {
+    searchInput.value = "";
+    changeQuery();
+    searchInput.focus();
+});
 
 // Начальное отображение после подключения всех обработчиков.
 updateProjects();
