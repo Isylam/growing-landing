@@ -1088,10 +1088,54 @@ function updateMessageCount() {
 
 messageInput.addEventListener("input", updateMessageCount);
 
-// Задание 7: получение данных формы
+// Если поле уже подсвечено ошибкой, перепроверяем его во время исправления
+const checks = [
+    [nameInput, validateName],
+    [emailInput, validateEmail],
+    [phoneInput, validatePhone],
+    [serviceSelect, validateService],
+    [messageInput, validateMessage],
+    [agreementInput, validateAgreement]
+];
+
+for (const [input, validate] of checks) {
+    input.addEventListener("input", () => {
+        formSuccess.textContent = "";
+        if (input.classList.contains("invalid")) {
+            validate();
+        }
+    });
+}
+
+// Убирает подсветку, ошибки и обнуляет счётчик
+function clearFormState() {
+    for (const [input] of checks) {
+        input.classList.remove("valid", "invalid");
+        input.removeAttribute("aria-invalid");
+        document.querySelector("#" + input.id + "-error").textContent = "";
+    }
+    messageCount.textContent = "0";
+}
+
+// Задания 7 и 13: отправка формы
 contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
     const data = Object.fromEntries(new FormData(contactForm));
     console.log("Данные формы:", data);
+
+    // Вызываем все проверки отдельно, чтобы показать все ошибки сразу
+    const a = validateName(), b = validateEmail();
+    const c = validatePhone(), e = validateService();
+    const f = validateMessage(), g = validateAgreement();
+
+    if (!(a && b && c && e && f && g)) {
+        formSuccess.textContent = "";
+        return;
+    }
+
+    console.log("Заявка принята (без сервера):", data);
+    formSuccess.textContent = "Спасибо, " + data.name.trim() + "! Заявка принята.";
+    contactForm.reset();
+    clearFormState();
 });
