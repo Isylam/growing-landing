@@ -538,12 +538,16 @@ let sortBy = "default";
 let limit = 4;
 let query = "";
 
-// 13 лаба, задание 3: поиск по названию.
+// 13 лаба, задания 3–4: поиск по названию, описанию и технологиям.
 function searchProjects(projectsToSearch, searchQuery = "") {
     const text = searchQuery.trim().toLowerCase();
 
     return projectsToSearch.filter(function (project) {
-        return project.title.toLowerCase().includes(text);
+        return project.title.toLowerCase().includes(text) ||
+            project.description.toLowerCase().includes(text) ||
+            project.technologies.some(function (tech) {
+                return tech.toLowerCase().includes(text);
+            });
     });
 }
 
