@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growing Landing — магазин смартфонов</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="../html/grwlnd.html">Growing <span>Landing</span></a>
+        <input
+            id="menu-toggle"
+            class="menu-toggle"
+            type="checkbox">
+        <label for="menu-toggle" class="burger" aria-label="Открыть или закрыть меню"> ☰ </label>
+        <nav class="menu">
+            <a href="../html/grwlnd.html" class="active">Главная</a>
+            <a href="#catalog">Каталог</a>
+            <a href="#about">О магазине</a>
+            <a href="../html/index.html">Обо мне</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+        <button class="login-button">Войти</button>
+    </header>
+    <div class="layout">
+        <main class="main">
+            <section class="intro">
+                <h1>Магазин смартфонов</h1>
+                <p>Бери у нас или не бери нигде.</p>
+            </section>
+            <section class="categories" id="catalog">
+                <button class="category active">Все</button>
+                <button class="category">Apple</button>
+                <button class="category">Samsung</button>
+                <button class="category">Xiaomi</button>
+            </section>
+            <section class="products">
+                <article class="card">
+                    <div class="phone-icon">📱</div>
+                    <h2>iPhone 17</h2>
+                    <p>Яблочная фигня.</p>
+                    <div class="price">Очень дорого</div>
+                    <button class="buy-button">В карманчик</button>
+                </article>
+                <article class="card">
+                    <div class="phone-icon">📱</div>
+                    <h2>Samsung Galaxy S25</h2>
+                    <p>Не яблочная фигня.</p>
+                    <div class="price">Тоже дорого</div>
+                    <button class="buy-button">В карманчик</button>
+                </article>
+                <article class="card">
+                    <div class="phone-icon">📱</div>
+                    <h2>Xiaomi 15</h2>
+                    <p>Вообще другая фигня.</p>
+                    <div class="price">Не так дорого</div>
+                    <button class="buy-button">В карманчик</button>
+                </article>
+                <article class="card">
+                    <div class="phone-icon">📱</div>
+                    <h2>iPhone 16</h2>
+                    <p>Яблочная фигня постарше.</p>
+                    <div class="price">А нафиг вообще?</div>
+                    <button class="buy-button">В карманчик</button>
+                </article>
+            </section>
+        </main>
+        <aside class="sidebar">
+            <section class="sidebar-block">
+                <h2>Категории</h2>
+                <a href="#catalog">Все смартфоны</a>
+                <a href="#catalog">Apple</a>
+                <a href="#catalog">Samsung</a>
+                <a href="#catalog">Xiaomi</a>
+            </section>
+            <section class="sidebar-block" id="about">
+                <h2>О магазине</h2>
+                <p>Лучший из всех (А других нет)</p>
+            </section>
+            <section class="sidebar-block" id="contacts">
+                <h2>Контакты</h2>
+                <p>Теперь ты наш постоянный покупатель</p>
+                <a href="#">Написать нам</a>
+            </section>
+        </aside>
+    </div>
+    <script src="js/grwlnd.js" defer></script>
+</body>
+</html>

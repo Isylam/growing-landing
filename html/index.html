@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне — Growing Landing</title>
+    <link rel="stylesheet" href="../css/about.css">
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="../html/grwlnd.html">Growing <span>Landing</span></a>
+        <input
+            id="menu-toggle"
+            class="menu-toggle"
+            type="checkbox">
+        <label for="menu-toggle" class="burger" aria-label="Открыть или закрыть меню"> ☰ </label>
+        <nav class="menu">
+            <a href="../html/grwlnd.html">Главная</a>
+            <a href="../html/grwlnd.html#catalog">Каталог</a>
+            <a href="../html/grwlnd.html#about">О магазине</a>
+            <a href="index.html" class="active" aria-current="page">Обо мне</a>
+            <a href="../html/grwlnd.html#contacts">Контакты</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false">🌙</button>
+        <button class="login-button">Войти</button>
+    </header>
+
+    <main class="page">
+        <section class="hero" aria-labelledby="profile-name">
+            <div class="hero-text">
+                <p class="eyebrow">Обо мне</p>
+                <h1 id="profile-name">Имя</h1>
+                <p id="profile-profession" class="profession">Профессия</p>
+                <ul class="meta">
+                    <li><span aria-hidden="true">📍</span> <span id="profile-city">Город</span></li>
+                    <li><span aria-hidden="true">🗓️</span> <span id="profile-age">Возраст</span></li>
+                    <li><span aria-hidden="true">🎓</span> <span id="profile-status">Статус</span></li>
+                </ul>
+                <p id="profile-bio" class="bio">Описание</p>
+            </div>
+            <div id="profile-avatar" class="avatar" aria-hidden="true"></div>
+        </section>
+
+        <section class="stats-section" aria-labelledby="stats-title">
+            <div class="section-head">
+                <h2 id="stats-title">Моя статистика</h2>
+                <p>Немного цифр о моём обучении и проектах</p>
+            </div>
+            <div class="stats">
+                <article class="stat-card c-blue">
+                    <span class="stat-icon" aria-hidden="true">📁</span>
+                    <strong id="stat-total" class="stat-value">0</strong>
+                    <span class="stat-label">Всего проектов</span>
+                    <small>(завершено + новые)</small>
+                </article>
+                <article class="stat-card c-green">
+                    <span class="stat-icon" aria-hidden="true">✅</span>
+                    <strong id="stat-completed" class="stat-value">0</strong>
+                    <span class="stat-label">Завершено проектов</span>
+                </article>
+                <article class="stat-card c-purple">
+                    <span class="stat-icon" aria-hidden="true">📊</span>
+                    <strong id="stat-average" class="stat-value">0</strong>
+                    <span class="stat-label">В среднем в месяц</span>
+                </article>
+                <article class="stat-card c-yellow">
+                    <span class="stat-icon" aria-hidden="true">📅</span>
+                    <strong id="stat-months" class="stat-value">0</strong>
+                    <span class="stat-label">Месяцев обучения</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="info-section" aria-labelledby="info-title">
+            <h2 id="info-title">Информация обо мне</h2>
+            <dl class="info">
+                <dt>Имя:</dt>
+                <dd id="info-name">—</dd>
+                <dt>Профессия:</dt>
+                <dd id="info-profession">—</dd>
+                <dt>Город:</dt>
+                <dd id="info-city">—</dd>
+                <dt>Email:</dt>
+                <dd id="info-email">—</dd>
+                <dt>Телефон:</dt>
+                <dd id="info-phone">—</dd>
+                <dt>Возраст:</dt>
+                <dd id="info-age">—</dd>
+                <dt>Студент:</dt>
+                <dd id="info-student">—</dd>
+                <dt>Проект:</dt>
+                <dd id="info-project">—</dd>
+                <dt>Описание:</dt>
+                <dd id="sentence-concat">—</dd>
+            </dl>
+        </section>
+
+        <section class="skills-section" aria-labelledby="skills-title">
+            <div class="section-head">
+                <h2 id="skills-title">Мои навыки</h2>
+                <p>Всего навыков: <strong id="skills-count">0</strong></p>
+            </div>
+            <div id="skills-list" class="skills-list"></div>
+        </section>
+
+        <section class="services-section" aria-labelledby="services-title">
+            <div class="section-head">
+                <h2 id="services-title">Чем я могу помочь</h2>
+            </div>
+            <div class="cards" id="services-list"></div>
+        </section>
+
+
+        <section class="projects-section" id="my-projects" aria-labelledby="projects-title">
+            <div class="section-head">
+                <h2 id="projects-title">Мои проекты</h2>
+                <p>Подборка учебных и практических работ</p>
+            </div>
+
+            <div class="projects-controls">
+                <div class="category-list" aria-label="Категории проектов">
+                    <button class="category active" type="button" data-category="all">Все</button>
+                    <button class="category" type="button" data-category="landing">Лендинги</button>
+                    <button class="category" type="button" data-category="shop">Магазины</button>
+                    <button class="category" type="button" data-category="app">Приложения</button>
+                </div>
+
+                <div class="project-selects">
+                    <label for="tech">Технология:</label>
+                    <select id="tech" class="project-select">
+                        <option value="all">Все технологии</option>
+                        <option value="HTML">HTML</option>
+                        <option value="CSS">CSS</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="React">React</option>
+                    </select>
+
+                    <label for="sort">Сортировка:</label>
+                    <select id="sort" class="project-select">
+                        <option value="default">По умолчанию</option>
+                        <option value="title-asc">Название: А–Я</option>
+                        <option value="title-desc">Название: Я–А</option>
+                        <option value="rating">По рейтингу</option>
+                        <option value="year">Сначала новые</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="count" class="projects-count" aria-live="polite">Найдено: 0 | Отображается: 0</p>
+            <div id="projects-list" class="projects-grid"></div>
+
+            <div id="empty-state" class="empty-state hidden">
+                <h3>Проекты не найдены</h3>
+                <p>Попробуйте изменить категорию или выбранную технологию.</p>
+            </div>
+
+            <div class="show-more-wrapper">
+                <button id="show-more" class="show-more-button" type="button">Показать ещё</button>
+            </div>
+        </section>
+
+        <section class="faq-section" aria-labelledby="faq-title">
+            <div class="section-head">
+                <h2 id="faq-title">Частые вопросы</h2>
+            </div>
+            <div class="faq">
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-1">
+                        <span class="faq-question-text">Что такое Growing Landing?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-1">
+                        <p>Это мой учебный проект: сайт, который растёт от лабораторной к лабораторной. Сначала была вёрстка, потом появился JavaScript, объекты, массивы, функции и интерактивность.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-2">
+                        <span class="faq-question-text">Какие технологии вы используете?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-2">
+                        <p>HTML и CSS для структуры и оформления, JavaScript для динамики, Git для версий и Figma для макетов.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-3">
+                        <span class="faq-question-text">Как со мной связаться?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-3">
+                        <p>Напишите на email из блока «Информация обо мне» или позвоните по указанному там телефону.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reviews-section" aria-labelledby="reviews-title">
+            <div class="section-head">
+                <h2 id="reviews-title">Отзывы</h2>
+                <p>Учебные отзывы для лабораторной работы, не настоящие</p>
+            </div>
+            <div class="slider">
+                <button class="slider-prev" type="button" aria-label="Предыдущий отзыв">←</button>
+                <div class="slide" aria-live="polite">
+                    <p id="review-rating" class="slide-rating">★★★★★</p>
+                    <p id="review-text" class="slide-text">Текст отзыва</p>
+                    <p id="review-author" class="slide-author">Автор</p>
+                </div>
+                <button class="slider-next" type="button" aria-label="Следующий отзыв">→</button>
+            </div>
+            <p id="review-counter" class="slider-counter">01 / 03</p>
+        </section>
+
+        <!-- ===== Лабораторная №7 ===== -->
+        <section class="lab-block lab-level" aria-labelledby="t1-title">
+            <h2 id="t1-title">Мой уровень разработчика</h2>
+            <dl class="info">
+                <dt>Проектов:</dt><dd id="t1-projects">—</dd>
+                <dt>Опыт (мес.):</dt><dd id="t1-experience">—</dd>
+                <dt>Возраст:</dt><dd id="t1-age">—</dd>
+                <dt>Возрастной статус:</dt><dd id="t1-adult">—</dd>
+                <dt>Уровень:</dt><dd id="t1-level">—</dd>
+                <dt>Статус Junior:</dt><dd id="t1-junior">—</dd>
+            </dl>
+        </section>
+
+        <section class="lab-block lab-access" aria-labelledby="t2-title">
+            <h2 id="t2-title">Доступ и стоимость услуг</h2>
+            <dl class="info">
+                <dt>Статус:</dt><dd id="t2-role">—</dd>
+                <dt>Зарегистрирован:</dt><dd id="t2-registered">—</dd>
+                <dt>Возраст:</dt><dd id="t2-age">—</dd>
+                <dt>Исходная цена:</dt><dd id="t2-base">—</dd>
+                <dt>Доступ:</dt><dd id="t2-access">—</dd>
+                <dt>Скидка, %:</dt><dd id="t2-percent">—</dd>
+                <dt>Сумма скидки:</dt><dd id="t2-amount">—</dd>
+                <dt>Итоговая стоимость:</dt><dd id="t2-final">—</dd>
+            </dl>
+        </section>
+
+        <section class="lab-block lab-category" aria-labelledby="t3-title">
+            <h2 id="t3-title">Выбор категории проекта</h2>
+            <label class="select-label" for="projectType">Категория проекта:</label>
+            <select id="projectType" class="select">
+                <option value="web">Веб-сайт</option>
+                <option value="mobile">Мобильное приложение</option>
+                <option value="game" selected>Игра</option>
+                <option value="design">UX/UI дизайн</option>
+                <option value="other">Другое</option>
+            </select>
+            <dl class="info">
+                <dt>Категория:</dt><dd id="t3-name">—</dd>
+                <dt>Описание:</dt><dd id="t3-description">—</dd>
+                <dt>Пример проекта:</dt><dd id="t3-example">—</dd>
+            </dl>
+        </section>
+
+        <section class="lab-block lab-card" aria-labelledby="t4-title">
+            <h2 id="t4-title">Итоговая карточка разработчика</h2>
+            <dl class="info">
+                <dt>Имя:</dt><dd id="t4-name">—</dd>
+                <dt>Возраст:</dt><dd id="t4-age">—</dd>
+                <dt>Проектов:</dt><dd id="t4-projects">—</dd>
+                <dt>Опыт:</dt><dd id="t4-experience">—</dd>
+                <dt>Уровень:</dt><dd id="t4-level">—</dd>
+                <dt>Junior:</dt><dd id="t4-junior">—</dd>
+                <dt>Категория:</dt><dd id="t4-category">—</dd>
+                <dt>Описание:</dt><dd id="t4-description">—</dd>
+                <dt>Пример:</dt><dd id="t4-example">—</dd>
+                <dt>Доступ:</dt><dd id="t4-access">—</dd>
+                <dt>Исходная цена:</dt><dd id="t4-base">—</dd>
+                <dt>Скидка:</dt><dd id="t4-discount">—</dd>
+                <dt>Итого:</dt><dd id="t4-final">—</dd>
+                <dt>Статус проекта:</dt><dd id="t4-status">—</dd>
+            </dl>
+        </section>
+
+        <a class="back-button" href="../html/grwlnd.html">← На главную</a>
+    </main>
+
+    <script src="../js/script.js" defer></script>
+</body>
+</html>
