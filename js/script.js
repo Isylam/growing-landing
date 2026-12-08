@@ -538,6 +538,15 @@ let sortBy = "default";
 let limit = 4;
 let query = "";
 
+// 13 лаба, задание 3: поиск по названию.
+function searchProjects(projectsToSearch, searchQuery = "") {
+    const text = searchQuery.trim().toLowerCase();
+
+    return projectsToSearch.filter(function (project) {
+        return project.title.toLowerCase().includes(text);
+    });
+}
+
 // 7. Создаём одну карточку проекта.
 function createProjectCard(project) {
     const card = document.createElement("article");
