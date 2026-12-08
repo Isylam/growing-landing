@@ -985,3 +985,23 @@ document.querySelector("#t4-base").textContent = baseText;
 document.querySelector("#t4-discount").textContent = discountText;
 document.querySelector("#t4-final").textContent = finalText;
 document.querySelector("#t4-status").textContent = projectStatus;
+
+// 13 лаба: форма
+
+const contactForm = document.querySelector("#contact-form");
+const nameInput = document.querySelector("#name");
+const emailInput = document.querySelector("#email");
+const phoneInput = document.querySelector("#phone");
+const serviceSelect = document.querySelector("#service");
+const messageInput = document.querySelector("#message");
+const agreementInput = document.querySelector("#agreement");
+const messageCount = document.querySelector("#message-count");
+const formSuccess = document.querySelector("#form-success");
+
+// Задание 7: получение данных формы
+contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const data = Object.fromEntries(new FormData(contactForm));
+    console.log("Данные формы:", data);
+});
