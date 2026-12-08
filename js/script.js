@@ -1025,6 +1025,15 @@ function validateEmail() {
     return showResult(emailInput, valid ? "" : "Введите корректный email");
 }
 
+const phoneRe = /^\+996\d{9}$/;
+
+// Задание 10
+function validatePhone() {
+    const phone = phoneInput.value.trim().replace(/[\s()-]/g, "");
+    const valid = phoneRe.test(phone);
+    return showResult(phoneInput, valid ? "" : "Введите номер: +996 и 9 цифр");
+}
+
 // Задание 7: получение данных формы
 contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
