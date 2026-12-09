@@ -249,7 +249,7 @@ function createServiceCard(service, index) {
     card.appendChild(desc);
     card.appendChild(arrow);
 
-    // 13 лаба, задание 14: кнопка «Заказать»
+    // 13 лаба, задание 14
     const orderButton = document.createElement("button");
     orderButton.type = "button";
     orderButton.classList.add("order-button");
@@ -999,7 +999,6 @@ clearSearchButton.addEventListener("click", function () {
 // 3-4
 function searchProjects(projectsToSearch, searchQuery = "") {
     const text = searchQuery.trim().toLowerCase();
-
     return projectsToSearch.filter(function (project) {
         return project.title.toLowerCase().includes(text) ||
             project.description.toLowerCase().includes(text) ||
@@ -1008,8 +1007,6 @@ function searchProjects(projectsToSearch, searchQuery = "") {
             });
     });
 }
-
-const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
 
 function showResult(input, message) {
     const error = document.querySelector("#" + input.id + "-error");
@@ -1020,24 +1017,47 @@ function showResult(input, message) {
     return message === "";
 }
 
+// 7 и 13
+contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(contactForm));
+    console.log("Данные формы:", data);
+    const a = validateName(), b = validateEmail();
+    const c = validatePhone(), e = validateService();
+    const f = validateMessage(), g = validateAgreement();
+    if (!(a && b && c && e && f && g)) {
+        formSuccess.textContent = "";
+        return;
+    }
+    console.log("Заявка принята:", data);
+    formSuccess.textContent = "Спасибо, " + data.name.trim() + "! Заявка принята.";
+    contactForm.reset();
+    clearFormState();
+});
+
 // 8
+const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
+
 function validateName() {
     const value = nameInput.value.trim();
     const valid = value.length >= 2 && value.length <= 50 && nameRe.test(value);
     return showResult(nameInput, valid ? "" : "Введите имя: от 2 до 50 букв");
 }
 
-const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 
 // 9
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function validateEmail() {
     const valid = emailRe.test(emailInput.value.trim());
     return showResult(emailInput, valid ? "" : "Введите корректный email");
 }
 
-const phoneRe = /^\+996\d{9}$/;
 
 // 10
+const phoneRe = /^\+996\d{9}$/;
+
 function validatePhone() {
     const phone = phoneInput.value.trim().replace(/[\s()-]/g, "");
     const valid = phoneRe.test(phone);
@@ -1047,21 +1067,16 @@ function validatePhone() {
 // 11
 function formatPhone(value) {
     const text = value.trim();
-
     if (["+", "+9", "+99", "+996"].includes(text)) {
         return text;
     }
-
     if (text.startsWith("+") && !text.startsWith("+996")) {
         return text;
     }
-
     let digits = text.replace(/\D/g, "");
-
     if (text.startsWith("+996") || (digits.startsWith("996") && digits.length >= 12)) {
         digits = digits.slice(3);
     }
-
     digits = digits.slice(0, 9);
 
     let result = digits ? `+996 (${digits.slice(0, 3)}` : "";
@@ -1078,21 +1093,17 @@ phoneInput.addEventListener("input", () => {
 function validateService() {
     return showResult(serviceSelect, serviceSelect.value ? "" : "Выберите услугу");
 }
-
 function validateMessage() {
     const length = messageInput.value.trim().length;
     const valid = length >= 10 && length <= 500;
     return showResult(messageInput, valid ? "" : "Сообщение: от 10 до 500 символов");
 }
-
 function validateAgreement() {
     return showResult(agreementInput, agreementInput.checked ? "" : "Нужно ваше согласие");
 }
-
 function updateMessageCount() {
     messageCount.textContent = messageInput.value.length;
 }
-
 messageInput.addEventListener("input", updateMessageCount);
 
 const checks = [
@@ -1103,7 +1114,6 @@ const checks = [
     [messageInput, validateMessage],
     [agreementInput, validateAgreement]
 ];
-
 for (const [input, validate] of checks) {
     input.addEventListener("input", () => {
         formSuccess.textContent = "";
@@ -1112,7 +1122,6 @@ for (const [input, validate] of checks) {
         }
     });
 }
-
 function clearFormState() {
     for (const [input] of checks) {
         input.classList.remove("valid", "invalid");
@@ -1122,28 +1131,6 @@ function clearFormState() {
     messageCount.textContent = "0";
 }
 
-// 7 и 13
-contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const data = Object.fromEntries(new FormData(contactForm));
-    console.log("Данные формы:", data);
-
-    const a = validateName(), b = validateEmail();
-    const c = validatePhone(), e = validateService();
-    const f = validateMessage(), g = validateAgreement();
-
-    if (!(a && b && c && e && f && g)) {
-        formSuccess.textContent = "";
-        return;
-    }
-
-    console.log("Заявка принята (без сервера):", data);
-    formSuccess.textContent = "Спасибо, " + data.name.trim() + "! Заявка принята.";
-    contactForm.reset();
-    clearFormState();
-});
-
 // 14
 function orderService(serviceValue) {
     serviceSelect.value = serviceValue;
@@ -1152,7 +1139,6 @@ function orderService(serviceValue) {
         validateService();
     }
     document.querySelector("#contact-section").scrollIntoView({ behavior: "smooth" });
-    // preventScroll, чтобы фокус не прерывал плавную прокрутку
     nameInput.focus({ preventScroll: true });
 }
 
