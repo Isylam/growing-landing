@@ -1008,14 +1008,6 @@ function searchProjects(projectsToSearch, searchQuery = "") {
     });
 }
 
-function showResult(input, message) {
-    const error = document.querySelector("#" + input.id + "-error");
-    error.textContent = message;
-    input.classList.toggle("invalid", message !== "");
-    input.classList.toggle("valid", message === "");
-    input.setAttribute("aria-invalid", String(message !== ""));
-    return message === "";
-}
 
 // 7 и 13
 contactForm.addEventListener("submit", (event) => {
@@ -1036,6 +1028,15 @@ contactForm.addEventListener("submit", (event) => {
 });
 
 // 8
+function showResult(input, message) {
+    const error = document.querySelector("#" + input.id + "-error");
+    error.textContent = message;
+    input.classList.toggle("invalid", message !== "");
+    input.classList.toggle("valid", message === "");
+    input.setAttribute("aria-invalid", String(message !== ""));
+    return message === "";
+}
+
 const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
 
 function validateName() {
